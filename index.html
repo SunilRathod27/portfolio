@@ -195,6 +195,20 @@
         "credentialCategory": "certificate",
         "recognizedBy": { "@type": "Organization", "name": "HackerRank" }
       }
+    },
+    {
+      "@type": "ListItem",
+      "position": 6,
+      "name": "QAD Adaptive UX Personalization & Collaboration",
+      "description": "QAD certification for Adaptive UX Personalization & Collaboration",
+      "url": "https://sunilrathod.pages.dev/#certs"
+    },
+    {
+      "@type": "ListItem",
+      "position": 7,
+      "name": "QAD ERP Integrations — XML and REST API",
+      "description": "QAD certification for ERP Integrations via XML and REST API",
+      "url": "https://sunilrathod.pages.dev/#certs"
     }
   ]
 }
@@ -251,6 +265,9 @@ a{color:var(--primary);text-decoration:none;transition:color .3s}
 /* ====== CURSOR ====== */
 .cur-dot{position:fixed;width:6px;height:6px;background:var(--primary);border-radius:50%;pointer-events:none;z-index:9998;left:0;top:0;margin:-3px 0 0 -3px;will-change:transform}
 .cur-ring{position:fixed;width:32px;height:32px;border:1px solid rgba(59,130,246,0.4);border-radius:50%;pointer-events:none;z-index:9997;left:0;top:0;margin:-16px 0 0 -16px;transition:transform .25s,border-color .25s;will-change:transform}
+/* IMPORTANT: JS cursor tracking (Task 10) must write compound transform:
+   "translate(Xpx,Ypx)" normally, "translate(Xpx,Ypx) scale(1.5)" when .hover is active.
+   Setting only translate() will silently override this scale. */
 .cur-ring.hover{transform:scale(1.5);border-color:var(--secondary)}
 @media(max-width:1024px){.cur-dot,.cur-ring{display:none}}
 
