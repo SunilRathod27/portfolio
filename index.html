@@ -143,7 +143,7 @@
   "@context": "https://schema.org",
   "@type": "ItemList",
   "name": "Certifications of Sunil Rathod",
-  "numberOfItems": 5,
+  "numberOfItems": 7,
   "itemListElement": [
     {
       "@type": "ListItem",
@@ -204,6 +204,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="image" href="Sunil-Rathod.webp" type="image/webp" fetchpriority="high">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700;800&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700;800&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <style>
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
 
@@ -249,8 +250,8 @@ a{color:var(--primary);text-decoration:none;transition:color .3s}
 
 /* ====== CURSOR ====== */
 .cur-dot{position:fixed;width:6px;height:6px;background:var(--primary);border-radius:50%;pointer-events:none;z-index:9998;left:0;top:0;margin:-3px 0 0 -3px;will-change:transform}
-.cur-ring{position:fixed;width:32px;height:32px;border:1px solid rgba(59,130,246,0.4);border-radius:50%;pointer-events:none;z-index:9997;left:0;top:0;margin:-16px 0 0 -16px;transition:width .25s,height .25s,border-color .25s,margin .25s;will-change:transform}
-.cur-ring.hover{width:48px;height:48px;margin:-24px 0 0 -24px;border-color:var(--secondary)}
+.cur-ring{position:fixed;width:32px;height:32px;border:1px solid rgba(59,130,246,0.4);border-radius:50%;pointer-events:none;z-index:9997;left:0;top:0;margin:-16px 0 0 -16px;transition:transform .25s,border-color .25s;will-change:transform}
+.cur-ring.hover{transform:scale(1.5);border-color:var(--secondary)}
 @media(max-width:1024px){.cur-dot,.cur-ring{display:none}}
 
 /* ====== LOADER ====== */
@@ -259,8 +260,8 @@ a{color:var(--primary);text-decoration:none;transition:color .3s}
 .loader-text{font-family:var(--font-display);font-size:1.6rem;font-weight:800;color:var(--primary);letter-spacing:.3em;text-transform:uppercase;animation:glitch 3s infinite}
 @keyframes glitch{0%,100%{transform:none;opacity:1}20%{transform:translate(-1px,0);opacity:.95}40%{transform:translate(1px,0);opacity:1}60%{transform:translate(0,-1px);opacity:.95}80%{transform:translate(1px,1px);opacity:1}}
 .loader-bar{width:240px;height:2px;background:var(--surface-top);border-radius:2px;overflow:hidden;position:relative}
-.loader-bar::after{content:'';position:absolute;top:0;left:0;height:100%;width:0;background:linear-gradient(90deg,var(--primary),var(--secondary));border-radius:2px;animation:loadBar 2s ease forwards}
-@keyframes loadBar{0%{width:0}60%{width:75%}100%{width:100%}}
+.loader-bar::after{content:'';position:absolute;top:0;left:0;height:100%;width:100%;background:linear-gradient(90deg,var(--primary),var(--secondary));border-radius:2px;transform:scaleX(0);transform-origin:left center;animation:loadBar 2s ease forwards}
+@keyframes loadBar{0%{transform:scaleX(0)}60%{transform:scaleX(0.75)}100%{transform:scaleX(1)}}
 .loader-sub{font-family:var(--font-mono);font-size:.7rem;color:var(--on-surface2);letter-spacing:.15em}
 
 /* ====== SECTIONS BASE ====== */
@@ -274,6 +275,7 @@ section{position:relative;padding:6rem 0}
 .glass{background:rgba(27,27,32,0.6);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--ghost-border);border-radius:12px;position:relative;overflow:hidden}
 .glass::before{content:'';position:absolute;inset:0;border-radius:12px;background:linear-gradient(135deg,rgba(59,130,246,0.1) 0%,transparent 35%);pointer-events:none;z-index:0}
 [data-theme="light"] .glass{background:rgba(255,255,255,0.7)}
+[data-theme="light"] .glass::before{background:linear-gradient(135deg,rgba(37,99,235,0.04) 0%,transparent 35%)}
 
 /* ====== BUTTONS ====== */
 .btn{display:inline-flex;align-items:center;gap:.5rem;padding:.7rem 1.6rem;font-family:var(--font-display);font-size:.75rem;font-weight:600;letter-spacing:.04em;border-radius:8px;cursor:pointer;text-decoration:none;transition:background .3s var(--ease),color .3s var(--ease),transform .3s var(--ease),box-shadow .3s var(--ease),border-color .3s var(--ease);border:1px solid transparent;position:relative;overflow:hidden}
@@ -281,8 +283,8 @@ section{position:relative;padding:6rem 0}
 .btn-primary::before{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,rgba(255,255,255,0.1),transparent);pointer-events:none}
 .btn-primary:hover{transform:translateY(-2px);box-shadow:0 0 30px rgba(59,130,246,0.35)}
 .btn-ghost{background:transparent;color:var(--primary);position:relative;padding-bottom:.85rem}
-.btn-ghost::after{content:'';position:absolute;bottom:6px;left:0;width:0;height:1px;background:var(--primary);transition:width .3s var(--ease)}
-.btn-ghost:hover::after{width:100%}
+.btn-ghost::after{content:'';position:absolute;bottom:6px;left:0;width:100%;height:1px;background:var(--primary);transform:scaleX(0);transform-origin:left center;transition:transform .3s var(--ease)}
+.btn-ghost:hover::after{transform:scaleX(1)}
 
 /* ====== SCROLL REVEAL ====== */
 .rv{opacity:0;transform:translateY(24px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
