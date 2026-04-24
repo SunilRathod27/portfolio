@@ -512,6 +512,31 @@ section{position:relative;padding:6rem 0}
 .cert-pill{display:inline-flex;align-items:center;gap:.6rem;padding:.55rem 1.1rem;background:var(--surface-hi);border:1px solid var(--ghost-border);border-radius:100px;white-space:nowrap;flex-shrink:0}
 .cert-issuer{font-family:var(--font-mono);font-size:.65rem;color:var(--primary);letter-spacing:.08em}
 .cert-name{font-family:var(--font-body);font-size:.85rem;font-weight:500;color:var(--on-surface)}
+/* ====== CONTACT ====== */
+.contact{background:var(--surface)}
+.contact-bleed{position:absolute;top:0;left:0;right:0;height:300px;background:radial-gradient(ellipse at 50% 0%,var(--glow-p) 0%,transparent 65%);pointer-events:none}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start}
+.contact-heading{font-family:var(--font-display);font-weight:800;font-size:clamp(2.5rem,5vw,4rem);line-height:1.05;letter-spacing:-0.02em;background:linear-gradient(135deg,var(--on-surface),var(--primary));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin:1rem 0 2rem}
+.contact-links{display:flex;flex-direction:column;gap:.75rem}
+.contact-link{display:flex;align-items:center;gap:.75rem;padding:.65rem 1rem;border:1px solid var(--ghost-border);border-radius:8px;font-family:var(--font-mono);font-size:.8rem;color:var(--on-surface2);transition:color .3s,border-color .3s,box-shadow .3s}
+.contact-link:hover{color:var(--primary);border-color:var(--primary);box-shadow:0 0 16px var(--glow-p)}
+.contact-link-icon{color:var(--primary);font-size:.9rem;width:20px;text-align:center}
+.contact-form-card{padding:2rem}
+.contact-form-card h3{font-family:var(--font-display);font-weight:700;font-size:1.1rem;color:var(--on-surface);letter-spacing:-0.01em;margin-bottom:1.5rem;position:relative;z-index:1}
+.fg{display:flex;flex-direction:column;gap:.4rem;margin-bottom:1rem;position:relative;z-index:1}
+.fg label{font-family:var(--font-mono);font-size:.65rem;color:var(--on-surface2);letter-spacing:.1em;text-transform:uppercase}
+.fg input,.fg textarea{background:var(--surface-top);border:none;border-bottom:1px solid var(--ghost-border);border-radius:4px;padding:.6rem .8rem;color:var(--on-surface);font-family:var(--font-body);font-size:.95rem;outline:none;transition:border-color .3s,box-shadow .3s}
+.fg input:focus,.fg textarea:focus{border-color:var(--primary);box-shadow:0 2px 0 var(--primary)}
+.fg textarea{min-height:100px;resize:vertical}
+.form-note{font-family:var(--font-mono);font-size:.65rem;color:var(--on-surface2);text-align:center;margin-top:.5rem;position:relative;z-index:1}
+@media(max-width:768px){.contact-grid{grid-template-columns:1fr}}
+
+/* ====== FOOTER ====== */
+.footer{background:var(--surface);padding:2rem;text-align:center;border-top:1px solid var(--ghost-border)}
+.footer-social{display:flex;justify-content:center;gap:1.25rem;margin-bottom:1rem}
+.footer-social a{color:var(--on-surface2);transition:color .3s}
+.footer-social a:hover{color:var(--primary)}
+.footer-copy{font-family:var(--font-mono);font-size:.7rem;color:var(--on-surface2);letter-spacing:.08em}
 </style>
 </head>
 <body>
@@ -808,8 +833,53 @@ section{position:relative;padding:6rem 0}
     </div>
   </div>
 </section>
-<!-- CONTACT PLACEHOLDER -->
-<!-- FOOTER PLACEHOLDER -->
+<section class="contact" id="contact">
+  <div class="contact-bleed"></div>
+  <div class="container">
+    <div class="contact-grid">
+      <div class="contact-left rv d1">
+        <span class="sec-label">06 // Contact</span>
+        <h2 class="contact-heading">Let's<br>Connect</h2>
+        <div class="contact-links">
+          <a href="mailto:shrathod515@gmail.com" class="contact-link">
+            <span class="contact-link-icon">✉</span>
+            <span>shrathod515@gmail.com</span>
+          </a>
+          <a href="tel:+918200685503" class="contact-link">
+            <span class="contact-link-icon">✆</span>
+            <span>+91 8200685503</span>
+          </a>
+          <a href="https://linkedin.com/in/sunilrathod27" target="_blank" rel="noopener" class="contact-link">
+            <span class="contact-link-icon">in</span>
+            <span>linkedin.com/in/sunilrathod27</span>
+          </a>
+        </div>
+      </div>
+      <div class="contact-right rv d2">
+        <div class="contact-form-card glass">
+          <h3>Send a message</h3>
+          <form id="contactForm" onsubmit="handleContactForm(event)">
+            <div class="fg"><label>Name</label><input type="text" id="cf-name" placeholder="Your name" required></div>
+            <div class="fg"><label>Email</label><input type="email" id="cf-email" placeholder="your@email.com" required></div>
+            <div class="fg"><label>Message</label><textarea id="cf-message" placeholder="What's on your mind?" required></textarea></div>
+            <button type="submit" id="cf-btn" class="btn btn-primary" style="width:100%;justify-content:center">Send Message</button>
+            <p class="form-note">Your message is sent directly to me and is not stored by third parties.</p>
+            <p id="cf-status" style="margin-top:1rem;font-size:.85rem;text-align:center;display:none"></p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="footer">
+  <div class="footer-social">
+    <a href="https://linkedin.com/in/sunilrathod27" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+    <a href="https://github.com/sunilrathod27" target="_blank" rel="noopener" aria-label="GitHub"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a>
+    <a href="mailto:shrathod515@gmail.com" aria-label="Email"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z"/></svg></a>
+  </div>
+  <p class="footer-copy">&copy; 2026 Sunil Rathod &middot; Full Stack Developer &middot; Ahmedabad, India</p>
+</footer>
 
 <button class="btt" id="btt" aria-label="Back to top">↑</button>
 
