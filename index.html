@@ -499,6 +499,19 @@ section{position:relative;padding:6rem 0}
 .lane-watermark{position:absolute;top:-1.5rem;left:0;font-family:var(--font-display);font-weight:600;font-size:clamp(3rem,6vw,4.5rem);color:var(--on-surface);opacity:.04;pointer-events:none;user-select:none;line-height:1;letter-spacing:-0.02em}
 .lane-label{font-family:var(--font-mono);font-size:.7rem;color:var(--primary);letter-spacing:.12em;text-transform:uppercase;margin-bottom:1rem}
 .skills-badges{display:flex;flex-wrap:wrap;gap:.5rem}
+/* ====== CERTS ====== */
+.certs{background:var(--surface-lo)}
+.certs-ticker{overflow:hidden;padding:1rem 0}
+.certs-row{overflow:hidden;margin-bottom:1rem}
+@keyframes tickerLeft{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes tickerRight{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+.certs-track{display:flex;gap:1rem;width:max-content}
+.certs-row:not(.row-reverse) .certs-track{animation:tickerLeft 28s linear infinite}
+.certs-row.row-reverse .certs-track{animation:tickerRight 28s linear infinite}
+.certs-row:hover .certs-track{animation-play-state:paused}
+.cert-pill{display:inline-flex;align-items:center;gap:.6rem;padding:.55rem 1.1rem;background:var(--surface-hi);border:1px solid var(--ghost-border);border-radius:100px;white-space:nowrap;flex-shrink:0}
+.cert-issuer{font-family:var(--font-mono);font-size:.65rem;color:var(--primary);letter-spacing:.08em}
+.cert-name{font-family:var(--font-body);font-size:.85rem;font-weight:500;color:var(--on-surface)}
 </style>
 </head>
 <body>
@@ -764,7 +777,37 @@ section{position:relative;padding:6rem 0}
     </div>
   </div>
 </section>
-<!-- CERTS PLACEHOLDER -->
+<section class="certs sec-surface-lo" id="certs">
+  <div class="container">
+    <div class="rv"><span class="sec-label">05 // Certifications</span><h2 class="sec-title">Creden<span>tials</span></h2></div>
+  </div>
+  <div class="certs-ticker">
+    <div class="certs-row">
+      <div class="certs-track">
+        <div class="cert-pill"><span class="cert-issuer">Outskill</span><span class="cert-name">Gen AI Accelerator Program</span></div>
+        <div class="cert-pill"><span class="cert-issuer">Google</span><span class="cert-name">Fundamentals of Digital Marketing</span></div>
+        <div class="cert-pill"><span class="cert-issuer">IBM</span><span class="cert-name">Machine Learning with Python — Level 1</span></div>
+        <div class="cert-pill"><span class="cert-issuer">IBM</span><span class="cert-name">Python 101 for Data Science</span></div>
+        <!-- duplicate for seamless loop -->
+        <div class="cert-pill"><span class="cert-issuer">Outskill</span><span class="cert-name">Gen AI Accelerator Program</span></div>
+        <div class="cert-pill"><span class="cert-issuer">Google</span><span class="cert-name">Fundamentals of Digital Marketing</span></div>
+        <div class="cert-pill"><span class="cert-issuer">IBM</span><span class="cert-name">Machine Learning with Python — Level 1</span></div>
+        <div class="cert-pill"><span class="cert-issuer">IBM</span><span class="cert-name">Python 101 for Data Science</span></div>
+      </div>
+    </div>
+    <div class="certs-row row-reverse">
+      <div class="certs-track">
+        <div class="cert-pill"><span class="cert-issuer">HackerRank</span><span class="cert-name">Python (Basic)</span></div>
+        <div class="cert-pill"><span class="cert-issuer">QAD</span><span class="cert-name">Adaptive UX Personalization &amp; Collaboration</span></div>
+        <div class="cert-pill"><span class="cert-issuer">QAD</span><span class="cert-name">ERP Integrations — XML and REST API</span></div>
+        <!-- duplicate for seamless loop -->
+        <div class="cert-pill"><span class="cert-issuer">HackerRank</span><span class="cert-name">Python (Basic)</span></div>
+        <div class="cert-pill"><span class="cert-issuer">QAD</span><span class="cert-name">Adaptive UX Personalization &amp; Collaboration</span></div>
+        <div class="cert-pill"><span class="cert-issuer">QAD</span><span class="cert-name">ERP Integrations — XML and REST API</span></div>
+      </div>
+    </div>
+  </div>
+</section>
 <!-- CONTACT PLACEHOLDER -->
 <!-- FOOTER PLACEHOLDER -->
 
