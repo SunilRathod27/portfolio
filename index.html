@@ -334,9 +334,9 @@ section{position:relative;padding:6rem 0}
 [data-theme="light"] .theme-switch .sw .ic-moon{opacity:.4}
 
 /* ====== NAV ====== */
-.nav{position:fixed;top:0;left:0;right:0;z-index:1000;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);background:var(--nav-bg);border-bottom:1px solid var(--ghost-border);transition:padding .4s var(--ease),background .4s}
+.nav{position:fixed;top:0;left:0;right:0;z-index:1000;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);background:var(--nav-bg);border-bottom:1px solid var(--ghost-border);transition:background .4s var(--ease)}
 .nav.scrolled{background:var(--nav-scroll);box-shadow:0 4px 40px rgba(0,0,0,0.2)}
-.nav-inner{max-width:1100px;margin:0 auto;padding:.9rem 2.5rem;display:flex;justify-content:space-between;align-items:center;transition:padding .4s var(--ease)}
+.nav-inner{max-width:1100px;margin:0 auto;padding:.9rem 2.5rem;display:flex;justify-content:space-between;align-items:center}
 .nav.scrolled .nav-inner{padding:.6rem 2.5rem}
 .nav-logo{display:flex;align-items:center;gap:.6rem;font-family:var(--font-display);font-weight:700;font-size:1rem;color:var(--on-surface);letter-spacing:-.01em}
 .nav-logo span{background:linear-gradient(135deg,var(--on-surface),var(--primary));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
@@ -349,14 +349,14 @@ section{position:relative;padding:6rem 0}
 .nav-social{display:flex;gap:.5rem}
 .nav-social a{display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:8px;color:var(--on-surface2);border:1px solid var(--ghost-border);transition:color .3s,border-color .3s,box-shadow .3s}
 .nav-social a:hover{color:var(--primary);border-color:var(--primary);box-shadow:0 0 12px var(--glow-p)}
-.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;z-index:1001}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;z-index:1001;border:none;background:none;padding:0}
 .hamburger span{display:block;width:22px;height:1.5px;background:var(--primary);transition:transform .3s,opacity .3s}
 .hamburger.active span:nth-child(1){transform:rotate(45deg) translate(5px,5px)}
 .hamburger.active span:nth-child(2){opacity:0}
 .hamburger.active span:nth-child(3){transform:rotate(-45deg) translate(5px,-5px)}
 @media(max-width:768px){
-  .nav-links{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:var(--surface);flex-direction:column;align-items:center;justify-content:center;gap:2rem;z-index:999}
-  .nav-links.open{display:flex}
+  .nav-links{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2rem;position:fixed;top:0;left:0;right:0;bottom:0;background:var(--surface);z-index:999;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .3s var(--ease),visibility .3s}
+  .nav-links.open{opacity:1;visibility:visible;pointer-events:auto}
   .nav-links a{font-size:1.2rem}
   .hamburger{display:flex}
   .nav-social{display:none}
@@ -398,7 +398,7 @@ section{position:relative;padding:6rem 0}
         <input type="checkbox" id="themeToggle">
         <span class="sw"><span class="ic ic-sun">&#9788;</span><span class="ic ic-moon">&#9790;</span></span>
       </label>
-      <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+      <button class="hamburger" id="hamburger" aria-label="Open navigation" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
     </div>
   </div>
 </nav>
