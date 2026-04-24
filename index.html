@@ -474,6 +474,23 @@ section{position:relative;padding:6rem 0}
   .exp-card{width:100%;margin-left:2rem!important;margin-right:0!important}
   .exp-card::after{left:-1.6rem!important;right:auto!important}
 }
+/* ====== PROJECTS ====== */
+.projects{background:var(--surface-lo)}
+.proj-bleed{position:absolute;top:0;left:0;right:0;height:300px;background:radial-gradient(ellipse at 50% 0%,var(--glow-p) 0%,transparent 65%);pointer-events:none}
+.projects-grid{display:flex;flex-direction:column;gap:1.5rem}
+.projects-row{display:grid;gap:1.5rem}
+.row-65-35{grid-template-columns:65fr 35fr}
+.row-35-65{grid-template-columns:35fr 65fr}
+.proj-card{overflow:hidden}
+.proj-inner{padding:2rem;position:relative;z-index:1}
+.proj-card::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(59,130,246,0.08) 0%,rgba(168,85,247,0.04) 50%,transparent 70%);pointer-events:none;z-index:0}
+.proj-num{font-family:var(--font-mono);font-size:.7rem;color:var(--primary);margin-bottom:.75rem;letter-spacing:.1em}
+.proj-name{font-family:var(--font-display);font-weight:700;font-size:1.15rem;color:var(--on-surface);letter-spacing:-0.01em;margin-bottom:.75rem;line-height:1.3}
+.proj-desc{font-family:var(--font-body);font-size:.9rem;color:var(--on-surface2);line-height:1.75;margin-bottom:1.25rem}
+.proj-tags{display:flex;flex-wrap:wrap;gap:.4rem}
+@keyframes skillPulse{0%,100%{border-color:var(--ghost-border)}50%{border-color:rgba(0,255,200,0.3)}}
+.skill-badge{background:var(--surface-top);border:1px solid var(--ghost-border);border-radius:100px;padding:.3rem .7rem;font-family:var(--font-mono);font-size:.65rem;color:var(--on-surface2);animation:skillPulse 3s infinite;white-space:nowrap}
+@media(max-width:768px){.row-65-35,.row-35-65{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -658,7 +675,58 @@ section{position:relative;padding:6rem 0}
     </div>
   </div>
 </section>
-<!-- PROJECTS PLACEHOLDER -->
+<section class="projects sec-surface-lo" id="projects">
+  <div class="proj-bleed"></div>
+  <div class="container">
+    <div class="rv"><span class="sec-label">03 // Projects</span><h2 class="sec-title">What I've <span>Built</span></h2></div>
+    <div class="projects-grid">
+      <div class="projects-row row-65-35">
+        <div class="proj-card glass rv d1">
+          <div class="proj-inner">
+            <div class="proj-num">01</div>
+            <h3 class="proj-name">Collage — Digital Asset Management</h3>
+            <p class="proj-desc">Enterprise DAM platform handling large-scale digital media libraries. Features AWS S3 uploads, drag-and-drop organisation, Typesense-powered search across millions of assets, custom metadata, brand portals, and analytics dashboard.</p>
+            <div class="proj-tags">
+              <span class="skill-badge">Vue.js 3</span><span class="skill-badge">Node.js</span><span class="skill-badge">AWS S3</span><span class="skill-badge">Typesense</span><span class="skill-badge">Pinia</span>
+            </div>
+          </div>
+        </div>
+        <div class="proj-card glass rv d2">
+          <div class="proj-inner">
+            <div class="proj-num">02</div>
+            <h3 class="proj-name">Evolve Automation v3 — QAD ERP</h3>
+            <p class="proj-desc">Migrated legacy XML-based ERP integration to modern REST workflows with a redesigned Nuxt 3 frontend for manufacturing operations.</p>
+            <div class="proj-tags">
+              <span class="skill-badge">Nuxt 3</span><span class="skill-badge">QAD ERP</span><span class="skill-badge">REST API</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="projects-row row-35-65">
+        <div class="proj-card glass rv d1">
+          <div class="proj-inner">
+            <div class="proj-num">03</div>
+            <h3 class="proj-name">MT Auto Craft IoT v3</h3>
+            <p class="proj-desc">Real-time machine tracking, tool usage per employee, production process visualisation with ERP sync on the factory floor.</p>
+            <div class="proj-tags">
+              <span class="skill-badge">MQTT</span><span class="skill-badge">WebSockets</span><span class="skill-badge">Chart.js</span>
+            </div>
+          </div>
+        </div>
+        <div class="proj-card glass rv d2">
+          <div class="proj-inner">
+            <div class="proj-num">04</div>
+            <h3 class="proj-name">PharmEasy IoT Dashboard</h3>
+            <p class="proj-desc">Cold chain compliance monitoring with configurable temperature alerts, live graphing, historical logs, and multi-channel notifications (email, SMS, push) ensuring pharmaceutical storage compliance.</p>
+            <div class="proj-tags">
+              <span class="skill-badge">IoT</span><span class="skill-badge">Node.js</span><span class="skill-badge">Vue.js</span><span class="skill-badge">MQTT</span><span class="skill-badge">AWS EC2</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 <!-- SKILLS PLACEHOLDER -->
 <!-- CERTS PLACEHOLDER -->
 <!-- CONTACT PLACEHOLDER -->
