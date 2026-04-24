@@ -424,6 +424,32 @@ section{position:relative;padding:6rem 0}
 @media(max-width:480px){
   .hero-photo-wrap{width:150px;height:190px}
 }
+
+/* ====== ABOUT ====== */
+.sec-surface-lo{background:var(--surface-lo)}
+.about-bleed{position:absolute;top:0;left:0;right:0;height:280px;background:radial-gradient(ellipse at 30% 0%,rgba(59,130,246,0.1) 0%,transparent 65%);pointer-events:none}
+.about-grid{display:grid;grid-template-columns:55fr 45fr;gap:3rem;align-items:start}
+.about-bio p{font-family:var(--font-body);font-size:1rem;color:var(--on-surface2);line-height:1.8}
+.about-bio strong{color:var(--on-surface);font-weight:500}
+
+/* Career timeline */
+.career-tl{margin-top:2.5rem;position:relative}
+.career-tl h3{font-family:var(--font-display);font-weight:600;font-size:1rem;color:var(--on-surface);margin-bottom:1.5rem;letter-spacing:-0.01em}
+.tl-steps{display:flex;gap:0;position:relative}
+.tl-steps::before{content:'';position:absolute;top:6px;left:6px;right:6px;height:1px;background:var(--ghost-border);opacity:.2}
+.tl-step{flex:1;display:flex;flex-direction:column;align-items:center;gap:.5rem;position:relative}
+.tl-node{width:12px;height:12px;border-radius:50%;background:var(--tertiary);box-shadow:0 0 8px var(--tertiary);flex-shrink:0;position:relative;z-index:1}
+.tl-role{font-family:var(--font-display);font-size:.72rem;font-weight:600;color:var(--on-surface);text-align:center;letter-spacing:-0.01em}
+.tl-year{font-family:var(--font-mono);font-size:.65rem;color:var(--tertiary)}
+
+/* Education card */
+.about-edu{padding:2rem;margin-top:3rem}
+.about-edu h3{font-family:var(--font-display);font-weight:700;font-size:1.1rem;color:var(--on-surface);margin-bottom:1.5rem;letter-spacing:-0.01em;position:relative;z-index:1}
+.edu-degree{font-family:var(--font-body);font-weight:500;font-size:1rem;color:var(--on-surface);margin-bottom:.4rem;position:relative;z-index:1}
+.edu-school{font-family:var(--font-mono);font-size:.8rem;color:var(--primary);margin-bottom:.3rem;position:relative;z-index:1}
+.edu-year{font-family:var(--font-mono);font-size:.75rem;color:var(--on-surface2);position:relative;z-index:1}
+
+@media(max-width:768px){.about-grid{grid-template-columns:1fr}.about-edu{margin-top:0}}
 </style>
 </head>
 <body>
@@ -498,7 +524,36 @@ section{position:relative;padding:6rem 0}
   </div>
   <div class="hero-scroll"><span>scroll</span><div class="scroll-line"></div></div>
 </section>
-<!-- ABOUT PLACEHOLDER -->
+<section class="about sec-surface-lo" id="about">
+  <div class="about-bleed"></div>
+  <div class="container">
+    <div class="rv"><span class="sec-label">01 // About</span><h2 class="sec-title">Who <span>I Am</span></h2></div>
+    <div class="about-grid">
+      <div class="about-bio rv d1">
+        <p>I'm <strong>Sunil Rathod</strong>, a <strong>Full Stack Developer</strong> based in <strong>Ahmedabad, India</strong>, specialising in robust, real-time industrial and enterprise web applications. My core stack revolves around <strong>Vue.js, Nuxt 3, and Node.js</strong>, and I've recently completed the <strong>Gen AI Accelerator Program</strong> — gaining hands-on expertise in LLMs, AI agents, prompt engineering, and AI-powered application development.</p>
+        <p style="margin-top:1rem">I have a proven track record in <strong>IoT systems, QAD ERP integrations, cold chain monitoring, and scalable cloud platforms</strong>. I accelerate delivery by up to 40% using AI coding tools like Cursor, Claude, and ChatGPT.</p>
+        <div class="career-tl">
+          <h3>Career Journey</h3>
+          <div class="tl-steps">
+            <div class="tl-step rv d1"><span class="tl-node"></span><div class="tl-role">Python Dev</div><div class="tl-year">2020</div></div>
+            <div class="tl-step rv d2"><span class="tl-node"></span><div class="tl-role">Graduate Trainee</div><div class="tl-year">2021</div></div>
+            <div class="tl-step rv d3"><span class="tl-node"></span><div class="tl-role">Senior Dev</div><div class="tl-year">2022</div></div>
+            <div class="tl-step rv d4"><span class="tl-node"></span><div class="tl-role">Vue.js Dev</div><div class="tl-year">2024</div></div>
+            <div class="tl-step rv d5"><span class="tl-node"></span><div class="tl-role">Product Dev</div><div class="tl-year">Now</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="about-edu glass rv d2">
+        <h3>Education</h3>
+        <div class="edu-item">
+          <div class="edu-degree">Bachelor of Computer Applications (BCA)</div>
+          <div class="edu-school">Gujarat University</div>
+          <div class="edu-year">2018 — 2021</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 <!-- EXPERIENCE PLACEHOLDER -->
 <!-- PROJECTS PLACEHOLDER -->
 <!-- SKILLS PLACEHOLDER -->
@@ -509,7 +564,13 @@ section{position:relative;padding:6rem 0}
 <button class="btt" id="btt" aria-label="Back to top">↑</button>
 
 <script>
-/* JS PLACEHOLDER */
+/* JS PLACEHOLDER — full JS added in Task 10 */
+window.addEventListener('load',()=>{
+  const l=document.getElementById('loader');
+  l.classList.add('hidden');
+  l.addEventListener('transitionend',()=>{l.style.display='none'},{once:true});
+  document.getElementById('hero').classList.add('hero-active');
+});
 </script>
 </body>
 </html>
