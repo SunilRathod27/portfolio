@@ -333,6 +333,34 @@ section{position:relative;padding:6rem 0}
 [data-theme="light"] .theme-switch .sw .ic-sun{opacity:1}
 [data-theme="light"] .theme-switch .sw .ic-moon{opacity:.4}
 
+/* ====== NAV ====== */
+.nav{position:fixed;top:0;left:0;right:0;z-index:1000;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);background:var(--nav-bg);border-bottom:1px solid var(--ghost-border);transition:padding .4s var(--ease),background .4s}
+.nav.scrolled{background:var(--nav-scroll);box-shadow:0 4px 40px rgba(0,0,0,0.2)}
+.nav-inner{max-width:1100px;margin:0 auto;padding:.9rem 2.5rem;display:flex;justify-content:space-between;align-items:center;transition:padding .4s var(--ease)}
+.nav.scrolled .nav-inner{padding:.6rem 2.5rem}
+.nav-logo{display:flex;align-items:center;gap:.6rem;font-family:var(--font-display);font-weight:700;font-size:1rem;color:var(--on-surface);letter-spacing:-.01em}
+.nav-logo span{background:linear-gradient(135deg,var(--on-surface),var(--primary));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{font-family:var(--font-mono);font-size:.68rem;font-weight:500;color:var(--on-surface2);text-transform:uppercase;letter-spacing:.12em;position:relative;padding-bottom:3px;transition:color .3s}
+.nav-links a::after{content:'';position:absolute;bottom:0;left:0;width:100%;height:1px;background:linear-gradient(90deg,var(--primary),var(--tertiary));transform:scaleX(0);transform-origin:left center;transition:transform .3s var(--ease)}
+.nav-links a:hover{color:var(--primary)}
+.nav-links a:hover::after{transform:scaleX(1)}
+.nav-right{display:flex;align-items:center;gap:1rem}
+.nav-social{display:flex;gap:.5rem}
+.nav-social a{display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:8px;color:var(--on-surface2);border:1px solid var(--ghost-border);transition:color .3s,border-color .3s,box-shadow .3s}
+.nav-social a:hover{color:var(--primary);border-color:var(--primary);box-shadow:0 0 12px var(--glow-p)}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;z-index:1001}
+.hamburger span{display:block;width:22px;height:1.5px;background:var(--primary);transition:transform .3s,opacity .3s}
+.hamburger.active span:nth-child(1){transform:rotate(45deg) translate(5px,5px)}
+.hamburger.active span:nth-child(2){opacity:0}
+.hamburger.active span:nth-child(3){transform:rotate(-45deg) translate(5px,-5px)}
+@media(max-width:768px){
+  .nav-links{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:var(--surface);flex-direction:column;align-items:center;justify-content:center;gap:2rem;z-index:999}
+  .nav-links.open{display:flex}
+  .nav-links a{font-size:1.2rem}
+  .hamburger{display:flex}
+  .nav-social{display:none}
+}
 </style>
 </head>
 <body>
@@ -347,7 +375,33 @@ section{position:relative;padding:6rem 0}
 <div class="cur-ring" id="cRing"></div>
 <div class="scroll-progress" id="scrollProg"></div>
 
-<!-- NAV PLACEHOLDER -->
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="#hero" class="nav-logo">
+      <svg width="28" height="28" viewBox="0 0 32 32"><polygon points="16,1 30,8.5 30,23.5 16,31 2,23.5 2,8.5" fill="var(--bg)" stroke="var(--primary)" stroke-width="1.5"/><text x="16" y="21" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-weight="800" font-size="13" fill="var(--primary)">SR</text></svg>
+      <span>Sunil Rathod</span>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about">About</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#certs">Certs</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nav-right">
+      <div class="nav-social">
+        <a href="https://linkedin.com/in/sunilrathod27" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+        <a href="https://github.com/sunilrathod27" target="_blank" rel="noopener" aria-label="GitHub"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a>
+      </div>
+      <label class="theme-switch" aria-label="Toggle theme">
+        <input type="checkbox" id="themeToggle">
+        <span class="sw"><span class="ic ic-sun">&#9788;</span><span class="ic ic-moon">&#9790;</span></span>
+      </label>
+      <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+    </div>
+  </div>
+</nav>
 <!-- HERO PLACEHOLDER -->
 <!-- ABOUT PLACEHOLDER -->
 <!-- EXPERIENCE PLACEHOLDER -->
