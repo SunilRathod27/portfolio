@@ -491,6 +491,14 @@ section{position:relative;padding:6rem 0}
 @keyframes skillPulse{0%,100%{border-color:var(--ghost-border)}50%{border-color:rgba(0,255,200,0.3)}}
 .skill-badge{background:var(--surface-top);border:1px solid var(--ghost-border);border-radius:100px;padding:.3rem .7rem;font-family:var(--font-mono);font-size:.65rem;color:var(--on-surface2);animation:skillPulse 3s infinite;white-space:nowrap}
 @media(max-width:768px){.row-65-35,.row-35-65{grid-template-columns:1fr}}
+/* ====== SKILLS ====== */
+.skills{background:var(--surface)}
+.skills-bleed{position:absolute;top:0;left:0;right:0;height:280px;background:radial-gradient(ellipse at 80% 0%,var(--glow-t) 0%,transparent 65%);pointer-events:none}
+.skills-lanes{display:flex;flex-direction:column;gap:3rem}
+.skills-lane{position:relative;padding-top:1rem}
+.lane-watermark{position:absolute;top:-1.5rem;left:0;font-family:var(--font-display);font-weight:600;font-size:clamp(3rem,6vw,4.5rem);color:var(--on-surface);opacity:.04;pointer-events:none;user-select:none;line-height:1;letter-spacing:-0.02em}
+.lane-label{font-family:var(--font-mono);font-size:.7rem;color:var(--primary);letter-spacing:.12em;text-transform:uppercase;margin-bottom:1rem}
+.skills-badges{display:flex;flex-wrap:wrap;gap:.5rem}
 </style>
 </head>
 <body>
@@ -727,7 +735,35 @@ section{position:relative;padding:6rem 0}
     </div>
   </div>
 </section>
-<!-- SKILLS PLACEHOLDER -->
+<section class="skills" id="skills">
+  <div class="skills-bleed"></div>
+  <div class="container">
+    <div class="rv"><span class="sec-label">04 // Skills</span><h2 class="sec-title">What I <span>Know</span></h2></div>
+    <div class="skills-lanes">
+      <div class="skills-lane rv d1">
+        <div class="lane-watermark">Frontend</div>
+        <div class="lane-label">Frontend</div>
+        <div class="skills-badges">
+          <span class="skill-badge">Vue.js 3</span><span class="skill-badge">Nuxt 2 &amp; 3</span><span class="skill-badge">TypeScript</span><span class="skill-badge">Pinia</span><span class="skill-badge">Tailwind CSS</span><span class="skill-badge">Vuetify</span><span class="skill-badge">Chart.js</span>
+        </div>
+      </div>
+      <div class="skills-lane rv d2">
+        <div class="lane-watermark">Backend</div>
+        <div class="lane-label">Backend</div>
+        <div class="skills-badges">
+          <span class="skill-badge">Node.js</span><span class="skill-badge">Express.js</span><span class="skill-badge">REST APIs</span><span class="skill-badge">WebSockets</span><span class="skill-badge">MQTT</span><span class="skill-badge">Python</span><span class="skill-badge">PostgreSQL</span><span class="skill-badge">MySQL</span><span class="skill-badge">MongoDB</span>
+        </div>
+      </div>
+      <div class="skills-lane rv d3">
+        <div class="lane-watermark">Cloud &amp; AI</div>
+        <div class="lane-label">Cloud &amp; AI</div>
+        <div class="skills-badges">
+          <span class="skill-badge">AWS EC2</span><span class="skill-badge">AWS S3</span><span class="skill-badge">CloudFront</span><span class="skill-badge">Docker</span><span class="skill-badge">PM2</span><span class="skill-badge">GitLab CI/CD</span><span class="skill-badge">OpenAI API</span><span class="skill-badge">Prompt Engineering</span><span class="skill-badge">AI Agents</span><span class="skill-badge">RAG</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 <!-- CERTS PLACEHOLDER -->
 <!-- CONTACT PLACEHOLDER -->
 <!-- FOOTER PLACEHOLDER -->
