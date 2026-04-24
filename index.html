@@ -884,13 +884,179 @@ section{position:relative;padding:6rem 0}
 <button class="btt" id="btt" aria-label="Back to top">↑</button>
 
 <script>
-/* JS PLACEHOLDER — full JS added in Task 10 */
+document.addEventListener('DOMContentLoaded',function(){
+'use strict';
+
+/* LOADER + HERO ENTRANCE */
 window.addEventListener('load',()=>{
-  const l=document.getElementById('loader');
-  l.classList.add('hidden');
-  l.addEventListener('transitionend',()=>{l.style.display='none'},{once:true});
+  const loader=document.getElementById('loader');
+  loader.classList.add('hidden');
+  loader.addEventListener('transitionend',()=>{loader.style.display='none'},{once:true});
   document.getElementById('hero').classList.add('hero-active');
 });
+
+/* THEME TOGGLE */
+const themeToggle=document.getElementById('themeToggle');
+const html=document.documentElement;
+const saved=localStorage.getItem('theme')||'dark';
+html.setAttribute('data-theme',saved);
+themeToggle.checked=saved==='dark';
+themeToggle.addEventListener('change',()=>{
+  const next=themeToggle.checked?'dark':'light';
+  html.setAttribute('data-theme',next);
+  localStorage.setItem('theme',next);
+});
+
+/* CURSOR */
+if(window.innerWidth>1024){
+  const dot=document.getElementById('cDot'),ring=document.getElementById('cRing');
+  let mx=0,my=0,rx=0,ry=0,hovered=false;
+  document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;dot.style.transform=`translate(${mx}px,${my}px)`},{passive:true});
+  (function anim(){
+    rx+=(mx-rx)*.12;ry+=(my-ry)*.12;
+    ring.style.transform=hovered?`translate(${rx}px,${ry}px) scale(1.5)`:`translate(${rx}px,${ry}px)`;
+    requestAnimationFrame(anim);
+  })();
+  document.querySelectorAll('a,button,.btn,.skill-badge,.glass,.contact-link').forEach(el=>{
+    el.addEventListener('mouseenter',()=>{hovered=true;ring.classList.add('hover')});
+    el.addEventListener('mouseleave',()=>{hovered=false;ring.classList.remove('hover')});
+  });
+}
+
+/* SCROLL PROGRESS */
+const sp=document.getElementById('scrollProg');
+let docH=document.documentElement.scrollHeight;
+window.addEventListener('resize',()=>{docH=document.documentElement.scrollHeight},{passive:true});
+window.addEventListener('scroll',()=>{sp.style.width=(window.scrollY/(docH-window.innerHeight))*100+'%'},{passive:true});
+
+/* BACK TO TOP */
+const btt=document.getElementById('btt');
+window.addEventListener('scroll',()=>{btt.classList.toggle('vis',window.scrollY>500)},{passive:true});
+btt.addEventListener('click',()=>{window.scrollTo({top:0,behavior:'smooth'})});
+
+/* CANVAS 2D PARTICLES */
+const canvas=document.getElementById('hero-canvas');
+const ctx=canvas.getContext('2d');
+let CW,CH;
+function setCanvasSize(){CW=canvas.width=window.innerWidth;CH=canvas.height=window.innerHeight}
+setCanvasSize();
+window.addEventListener('resize',()=>{setCanvasSize();docH=document.documentElement.scrollHeight},{passive:true});
+
+const PCNT=800;
+const ptcls=[];
+const pCols=[[59,130,246],[168,85,247],[0,255,200],[236,72,153]];
+const lCols=[[37,99,235],[124,58,237],[0,137,123],[219,39,119]];
+for(let i=0;i<PCNT;i++){
+  const ci=Math.floor(Math.random()*3);
+  ptcls.push({x:(Math.random()-.5)*1.4,y:(Math.random()-.5)*1.4,vx:(Math.random()-.5)*.3,vy:(Math.random()-.5)*.3,z:.3+Math.random()*.7,ci});
+}
+const wShapes=[[3,0],[4,1],[5,2],[3,3],[6,0],[4,1]].map(([sides,ci])=>{
+  const sy=(Math.random()-.5)*.7;
+  return{x:(Math.random()-.5)*.85,y:sy,by:sy,rot:0,rx:.001+Math.random()*.003,sides,ci,r:.03+Math.random()*.035,fs:.3+Math.random()*.5,fa:.035+Math.random()*.035};
+});
+let pmX=0,pmY=0,camX=0,camY=0,animT=0;
+document.addEventListener('mousemove',e=>{pmX=(e.clientX/window.innerWidth-.5)*2;pmY=(e.clientY/window.innerHeight-.5)*2},{passive:true});
+let heroVisible=true;
+new IntersectionObserver(([e])=>{heroVisible=e.isIntersecting},{threshold:0}).observe(document.getElementById('hero'));
+(function renderCanvas(){
+  requestAnimationFrame(renderCanvas);
+  if(!heroVisible){ctx.clearRect(0,0,CW,CH);return}
+  animT+=.016;
+  camX+=(pmX-camX)*.05;camY+=(pmY-camY)*.05;
+  ctx.clearRect(0,0,CW,CH);
+  const dark=html.getAttribute('data-theme')==='dark';
+  const cols=dark?pCols:lCols;
+  const ox=CW*.5+camX*30,oy=CH*.5+camY*20;
+  ptcls.forEach(p=>{
+    p.x+=p.vx/CW;p.y+=p.vy/CH;
+    if(Math.abs(p.x)>.7)p.vx*=-1;
+    if(Math.abs(p.y)>.7)p.vy*=-1;
+    const[r,g,b]=cols[p.ci];
+    ctx.beginPath();
+    ctx.arc(ox+p.x*CW,oy+p.y*CH,.5+p.z*.6,0,Math.PI*2);
+    ctx.fillStyle=`rgba(${r},${g},${b},${(dark?.45:.3)*p.z})`;
+    ctx.fill();
+  });
+  wShapes.forEach(s=>{
+    s.rot+=s.rx;
+    s.y=s.by+Math.sin(animT*s.fs)*s.fa;
+    const sx=ox+s.x*CW,sy=oy+s.y*CH,r=s.r*Math.min(CW,CH);
+    ctx.beginPath();
+    for(let i=0;i<=s.sides;i++){
+      const a=s.rot+(i*Math.PI*2)/s.sides;
+      i===0?ctx.moveTo(sx+Math.cos(a)*r,sy+Math.sin(a)*r):ctx.lineTo(sx+Math.cos(a)*r,sy+Math.sin(a)*r);
+    }
+    const[r2,g2,b2]=cols[s.ci];
+    ctx.strokeStyle=`rgba(${r2},${g2},${b2},${dark?.06:.04})`;
+    ctx.lineWidth=1;ctx.stroke();
+  });
+})();
+
+/* TYPEWRITER */
+const roles=['Full Stack Developer','Vue.js & Nuxt 3 Specialist','IoT & Real-Time Systems','Gen AI & LLM Practitioner','Cloud & AWS Engineer','AI-Powered Development'];
+const twEl=document.getElementById('typewriter');
+let ri=0,ci=0,del=false;
+(function tw(){
+  const cur=roles[ri];
+  twEl.innerHTML=cur.substring(0,ci)+'<span class="cur"></span>';
+  if(!del&&ci<cur.length){ci++;setTimeout(tw,55+Math.random()*35)}
+  else if(!del&&ci===cur.length){setTimeout(()=>{del=true;tw()},2200)}
+  else if(del&&ci>0){ci--;setTimeout(tw,25)}
+  else{del=false;ri=(ri+1)%roles.length;setTimeout(tw,400)}
+})();
+
+/* SCROLL REVEAL */
+const rvEls=document.querySelectorAll('.rv');
+const rvObs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('vis')})},{threshold:.1,rootMargin:'0px 0px -40px 0px'});
+rvEls.forEach(el=>rvObs.observe(el));
+
+/* NAV */
+const nav=document.getElementById('nav');
+window.addEventListener('scroll',()=>{nav.classList.toggle('scrolled',window.scrollY>50)},{passive:true});
+
+/* HAMBURGER */
+const hb=document.getElementById('hamburger'),nl=document.getElementById('navLinks');
+hb.addEventListener('click',()=>{
+  const open=nl.classList.toggle('open');
+  hb.classList.toggle('active',open);
+  hb.setAttribute('aria-expanded',open?'true':'false');
+  hb.setAttribute('aria-label',open?'Close navigation':'Open navigation');
+  document.body.style.overflow=open?'hidden':'';
+});
+nl.querySelectorAll('a').forEach(a=>{a.addEventListener('click',()=>{
+  nl.classList.remove('open');
+  hb.classList.remove('active');
+  hb.setAttribute('aria-expanded','false');
+  hb.setAttribute('aria-label','Open navigation');
+  document.body.style.overflow='';
+})});
+
+});
+
+async function handleContactForm(e){
+  e.preventDefault();
+  const btn=document.getElementById('cf-btn');
+  const status=document.getElementById('cf-status');
+  const name=document.getElementById('cf-name').value.trim();
+  const email=document.getElementById('cf-email').value.trim();
+  const message=document.getElementById('cf-message').value.trim();
+  if(!name||!email||!message)return;
+  btn.disabled=true;btn.textContent='Sending...';
+  status.style.display='none';
+  try{
+    const res=await fetch('https://portfolio-email.shrathod515.workers.dev',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name,email,message})});
+    const data=await res.json();
+    status.style.display='block';
+    if(data.success){
+      status.style.color='var(--tertiary)';status.textContent='Message sent successfully!';
+      document.getElementById('contactForm').reset();
+    }else{
+      status.style.color='#f87171';status.textContent=data.error||'Failed to send. Try again.';
+    }
+  }catch{
+    status.style.display='block';status.style.color='#f87171';status.textContent='Network error. Please try again.';
+  }finally{btn.disabled=false;btn.textContent='Send Message';}
+}
 </script>
 </body>
 </html>
