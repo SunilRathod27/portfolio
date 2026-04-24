@@ -450,6 +450,30 @@ section{position:relative;padding:6rem 0}
 .edu-year{font-family:var(--font-mono);font-size:.75rem;color:var(--on-surface2);position:relative;z-index:1}
 
 @media(max-width:768px){.about-grid{grid-template-columns:1fr}.about-edu{margin-top:0}}
+
+/* ====== EXPERIENCE ====== */
+.experience{background:var(--surface)}
+.exp-bleed{position:absolute;top:0;left:0;right:0;height:300px;background:radial-gradient(ellipse at 70% 0%,var(--glow-s) 0%,transparent 65%);pointer-events:none}
+.exp-timeline{position:relative;padding:0 1rem}
+.exp-timeline::before{content:'';position:absolute;left:50%;top:0;bottom:0;width:1px;background:var(--ghost-border);opacity:.2;transform:translateX(-50%)}
+.exp-card{width:calc(50% - 3rem);padding:1.75rem;margin-bottom:3rem}
+.exp-card:nth-child(odd){margin-right:auto;margin-left:0}
+.exp-card:nth-child(even){margin-left:auto;margin-right:0}
+.exp-card::after{content:'';position:absolute;width:10px;height:10px;background:var(--tertiary);border-radius:50%;box-shadow:0 0 8px var(--tertiary),0 0 16px rgba(0,255,200,0.3);top:1.5rem;z-index:1}
+.exp-card:nth-child(odd)::after{right:-3.4rem}
+.exp-card:nth-child(even)::after{left:-3.4rem}
+.exp-header{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;margin-bottom:1rem;position:relative;z-index:1}
+.exp-role{font-family:var(--font-display);font-weight:700;font-size:1.05rem;color:var(--on-surface);letter-spacing:-0.01em;margin-bottom:.25rem}
+.exp-company{font-family:var(--font-mono);font-size:.75rem;color:var(--primary)}
+.exp-meta{font-family:var(--font-mono);font-size:.7rem;color:var(--tertiary);text-align:right;flex-shrink:0;line-height:1.6}
+.exp-bullets{list-style:none;position:relative;z-index:1}
+.exp-bullets li{font-family:var(--font-body);font-size:.9rem;color:var(--on-surface2);line-height:1.7;padding-left:1.25rem;margin-bottom:.4rem;position:relative}
+.exp-bullets li::before{content:'–';position:absolute;left:0;color:var(--tertiary);font-family:var(--font-mono)}
+@media(max-width:768px){
+  .exp-timeline::before{left:1rem}
+  .exp-card{width:100%;margin-left:2rem!important;margin-right:0!important}
+  .exp-card::after{left:-1.6rem!important;right:auto!important}
+}
 </style>
 </head>
 <body>
@@ -554,7 +578,86 @@ section{position:relative;padding:6rem 0}
     </div>
   </div>
 </section>
-<!-- EXPERIENCE PLACEHOLDER -->
+<section class="experience" id="experience">
+  <div class="exp-bleed"></div>
+  <div class="container">
+    <div class="rv"><span class="sec-label">02 // Experience</span><h2 class="sec-title">Where I've <span>Worked</span></h2></div>
+    <div class="exp-timeline">
+      <div class="exp-card glass rv d1">
+        <div class="exp-header">
+          <div>
+            <div class="exp-role">Product Developer</div>
+            <div class="exp-company">Collage — Digital Asset Management Platform</div>
+          </div>
+          <div class="exp-meta">Apr 2024 — Present<br>Remote, India</div>
+        </div>
+        <ul class="exp-bullets">
+          <li>Architecting a full-featured DAM platform handling large-scale digital media libraries with enterprise-grade architecture</li>
+          <li>Implemented AWS S3 asset uploads, drag-and-drop folder/collection organisation, file move/copy/duplicate operations</li>
+          <li>Built advanced search using Typesense for lightning-fast media retrieval across millions of assets</li>
+          <li>Developed custom fields, dynamic metadata management, user &amp; role management with subscription plans</li>
+          <li>Created Brand Portal for public/private asset access and analytics &amp; insights dashboard</li>
+          <li>Leveraged AI coding tools (Cursor, Claude) to accelerate feature delivery by ~40%</li>
+        </ul>
+      </div>
+      <div class="exp-card glass rv d2">
+        <div class="exp-header">
+          <div>
+            <div class="exp-role">Vue.js Developer</div>
+            <div class="exp-company">Rivulet IQ</div>
+          </div>
+          <div class="exp-meta">Dec 2024 — Present<br>India</div>
+        </div>
+        <ul class="exp-bullets">
+          <li>Building scalable, maintainable front-end architectures with Vue.js 3 and Pinia for complex data dashboards</li>
+          <li>Implementing AWS-integrated workflows for real-time data processing and visualisation</li>
+          <li>Collaborating on component library design with focus on performance and reusability</li>
+        </ul>
+      </div>
+      <div class="exp-card glass rv d3">
+        <div class="exp-header">
+          <div>
+            <div class="exp-role">Senior Developer</div>
+            <div class="exp-company">Aliter Business Solutions</div>
+          </div>
+          <div class="exp-meta">Jun 2022 — May 2024<br>Ahmedabad, India</div>
+        </div>
+        <ul class="exp-bullets">
+          <li>Led QAD ERP integration projects, migrating legacy XML-based workflows to REST API architecture</li>
+          <li>Built real-time IoT dashboards for factory floor monitoring (MQTT, WebSockets, Chart.js)</li>
+          <li>Developed cold chain compliance monitoring system for PharmEasy with multi-channel alert delivery</li>
+          <li>Designed and shipped Evolve Automation v3 with Nuxt 3 frontend and REST-based ERP sync</li>
+        </ul>
+      </div>
+      <div class="exp-card glass rv d4">
+        <div class="exp-header">
+          <div>
+            <div class="exp-role">Graduate Trainee — Full Stack</div>
+            <div class="exp-company">Aliter Business Solutions</div>
+          </div>
+          <div class="exp-meta">May 2021 — Jun 2022<br>Ahmedabad, India</div>
+        </div>
+        <ul class="exp-bullets">
+          <li>Learned full-stack development with Vue.js, Node.js, and REST APIs under senior mentorship</li>
+          <li>Contributed to internal tooling and IoT prototype projects</li>
+        </ul>
+      </div>
+      <div class="exp-card glass rv d5">
+        <div class="exp-header">
+          <div>
+            <div class="exp-role">Python Developer</div>
+            <div class="exp-company">Techmicra IT Solutions</div>
+          </div>
+          <div class="exp-meta">Aug 2020 — Apr 2021<br>Ahmedabad, India</div>
+        </div>
+        <ul class="exp-bullets">
+          <li>Developed automation scripts and data processing pipelines in Python</li>
+          <li>Built internal tools for data extraction, transformation, and reporting</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
 <!-- PROJECTS PLACEHOLDER -->
 <!-- SKILLS PLACEHOLDER -->
 <!-- CERTS PLACEHOLDER -->
