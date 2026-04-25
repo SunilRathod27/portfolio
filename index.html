@@ -344,21 +344,29 @@ section{position:relative;padding:6rem 0}
 .cal-modal{position:fixed;inset:0;z-index:10000;display:flex;align-items:center;justify-content:center;padding:1.5rem;pointer-events:none;opacity:0;transition:opacity .3s var(--ease)}
 .cal-modal.open{opacity:1;pointer-events:auto}
 .cal-modal-backdrop{position:absolute;inset:0;background:rgba(10,10,15,.85);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
-.cal-modal-panel{position:relative;z-index:1;background:var(--surface);border:1px solid var(--ghost-border);border-radius:16px;width:100%;max-width:720px;height:min(80vh,680px);display:flex;flex-direction:column;overflow:hidden;transform:translateY(24px);transition:transform .35s var(--ease)}
+.cal-modal-panel{position:relative;z-index:1;background:var(--surface);border:1px solid var(--ghost-border);border-radius:16px;width:100%;max-width:480px;display:flex;flex-direction:column;overflow:hidden;transform:translateY(24px);transition:transform .35s var(--ease)}
 .cal-modal.open .cal-modal-panel{transform:translateY(0)}
 .cal-modal-header{display:flex;align-items:center;justify-content:space-between;padding:1rem 1.25rem;border-bottom:1px solid var(--ghost-border);flex-shrink:0}
 .cal-modal-title{display:flex;align-items:center;gap:.6rem;font-family:var(--font-display);font-weight:700;font-size:.95rem;color:var(--on-surface)}
 .cal-modal-close{background:none;border:none;cursor:pointer;color:var(--on-surface2);padding:.25rem;display:flex;border-radius:6px;transition:opacity .2s}
 .cal-modal-close:hover{opacity:.7}
-.cal-modal-iframe{flex:1;width:100%;border:none;min-height:0}
-.cal-modal-fallback{display:none;flex-direction:column;align-items:center;justify-content:center;gap:1.25rem;padding:3rem;text-align:center;flex:1}
-.cal-modal-fallback h3{font-family:var(--font-display);font-size:1.3rem;font-weight:700;color:var(--on-surface);margin:0}
-.cal-modal-fallback p{font-family:var(--font-body);font-size:.9rem;color:var(--on-surface2);max-width:340px;line-height:1.6;margin:0}
-.cal-fallback-actions{display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;margin-top:.5rem}
-.cal-fallback-actions a{display:flex;align-items:center;gap:.5rem;padding:.6rem 1.4rem;border-radius:8px;font-family:var(--font-mono);font-size:.72rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;transition:opacity .2s,transform .2s}
-.cal-fallback-actions a:hover{opacity:.8;transform:translateY(-1px)}
-.cal-fallback-btn-primary{background:var(--primary);color:#fff}
-.cal-fallback-btn-ghost{border:1px solid var(--ghost-border);color:var(--on-surface2)}
+/* Custom Calendar Picker */
+.cal-picker{padding:1.25rem 1.5rem 1.5rem;display:flex;flex-direction:column;gap:1rem}
+.cal-picker-nav{display:flex;align-items:center;justify-content:space-between}
+.cal-nav-btn{background:none;border:1px solid var(--ghost-border);border-radius:8px;width:34px;height:34px;font-size:1.4rem;line-height:1;color:var(--on-surface2);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:opacity .2s,background .2s}
+.cal-nav-btn:hover{background:var(--surface-hi);opacity:1}
+.cal-month-label{font-family:var(--font-display);font-weight:700;font-size:1.05rem;color:var(--on-surface);letter-spacing:-.01em}
+.cal-picker-weekdays{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;border-bottom:1px solid var(--ghost-border);padding-bottom:.6rem}
+.cal-picker-weekdays span{font-family:var(--font-mono);font-size:.6rem;font-weight:600;color:var(--on-surface2);text-transform:uppercase;letter-spacing:.1em;padding:.3rem 0}
+.cal-picker-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+.cal-day{aspect-ratio:1;border-radius:50%;background:none;border:none;font-family:var(--font-body);font-size:.85rem;color:var(--on-surface);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .15s,color .15s;width:100%}
+.cal-day:hover:not(.cal-day-past):not(.cal-day-empty){background:var(--surface-hi)}
+.cal-day-today{border:1px solid var(--primary);color:var(--primary);font-weight:700}
+.cal-day-today:hover{background:rgba(59,130,246,.12)}
+.cal-day-past{color:var(--on-surface2);opacity:.3;cursor:default}
+.cal-day-empty{cursor:default;pointer-events:none}
+.cal-day:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+.cal-picker-hint{display:flex;align-items:center;justify-content:center;gap:.4rem;font-family:var(--font-mono);font-size:.62rem;color:var(--on-surface2);letter-spacing:.05em;padding-top:.25rem;border-top:1px solid var(--ghost-border)}
 .nav-links{display:flex;gap:2rem;list-style:none}
 .nav-links a{font-family:var(--font-mono);font-size:.68rem;font-weight:500;color:var(--on-surface2);text-transform:uppercase;letter-spacing:.12em;position:relative;padding-bottom:3px;transition:color .3s}
 .nav-links a::after{content:'';position:absolute;bottom:0;left:0;width:100%;height:1px;background:linear-gradient(90deg,var(--primary),var(--tertiary));transform:scaleX(0);transform-origin:left center;transition:transform .3s var(--ease)}
@@ -920,28 +928,20 @@ section{position:relative;padding:6rem 0}
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
       </button>
     </div>
-    <!-- TO ACTIVATE LIVE SLOTS: replace data-src value with your calendar.app.google/XXXXX URL -->
-    <iframe
-      id="calFrame"
-      class="cal-modal-iframe"
-      data-src="REPLACE_WITH_YOUR_BOOKING_URL"
-      title="Book a call with Sunil Rathod"
-      frameborder="0"
-    ></iframe>
-    <div class="cal-modal-fallback" id="calFallback">
-      <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="8" y1="14" x2="8" y2="14" stroke-width="2"/><line x1="12" y1="14" x2="12" y2="14" stroke-width="2"/><line x1="16" y1="14" x2="16" y2="14" stroke-width="2"/></svg>
-      <h3>Let's Talk</h3>
-      <p>Pick a time that works for you. I'm available for project discussions, freelance opportunities, and quick intro calls.</p>
-      <div class="cal-fallback-actions">
-        <a href="https://calendar.google.com/calendar/r/eventedit?add=shrathod515%40gmail.com&title=Call+with+Sunil+Rathod&details=Hi+Sunil%2C+I%27d+like+to+connect." target="_blank" rel="noopener" class="cal-fallback-btn-primary">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-          Schedule on Google Calendar
-        </a>
-        <a href="mailto:shrathod515@gmail.com?subject=Call%20Request%20%E2%80%94%20Sunil%20Rathod&body=Hi%20Sunil%2C%20I%27d%20like%20to%20schedule%20a%20call." class="cal-fallback-btn-ghost">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-          Send an Email
-        </a>
+    <div class="cal-picker">
+      <div class="cal-picker-nav">
+        <button class="cal-nav-btn" id="calPrev" aria-label="Previous month">&#8249;</button>
+        <span class="cal-month-label" id="calMonthLabel"></span>
+        <button class="cal-nav-btn" id="calNext" aria-label="Next month">&#8250;</button>
       </div>
+      <div class="cal-picker-weekdays">
+        <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+      </div>
+      <div class="cal-picker-grid" id="calGrid"></div>
+      <p class="cal-picker-hint">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        Select a date to open Google Calendar and book a time slot
+      </p>
     </div>
   </div>
 </div>
@@ -1094,32 +1094,48 @@ nl.querySelectorAll('a').forEach(a=>{a.addEventListener('click',()=>{
   document.body.style.overflow='';
 })});
 
-/* BOOK A CALL MODAL */
+/* BOOK A CALL MODAL + CUSTOM CALENDAR */
 const calModal=document.getElementById('calModal');
-const calFrame=document.getElementById('calFrame');
-const calFallback=document.getElementById('calFallback');
-function openCalModal(){
-  calModal.classList.add('open');
-  document.body.style.overflow='hidden';
-  const url=(calFrame.dataset.src||'').trim();
-  if(url&&!url.includes('REPLACE_WITH')){
-    if(!calFrame.src||calFrame.src==='about:blank'){calFrame.src=url;}
-    calFrame.style.display='';
-    calFallback.style.display='none';
-  }else{
-    calFrame.style.display='none';
-    calFallback.style.display='flex';
-  }
-}
-function closeCalModal(){
-  calModal.classList.remove('open');
-  document.body.style.overflow='';
-}
+function openCalModal(){calModal.classList.add('open');document.body.style.overflow='hidden';}
+function closeCalModal(){calModal.classList.remove('open');document.body.style.overflow='';}
 document.getElementById('btnBookCall').addEventListener('click',openCalModal);
 document.getElementById('calClose').addEventListener('click',closeCalModal);
 document.getElementById('calBackdrop').addEventListener('click',closeCalModal);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&calModal.classList.contains('open'))closeCalModal();});
-calFrame.addEventListener('error',()=>{calFrame.style.display='none';calFallback.style.display='flex';});
+
+/* Calendar picker */
+const MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
+let _cy=new Date().getFullYear(),_cm=new Date().getMonth();
+function renderCal(){
+  const today=new Date();
+  const firstDow=new Date(_cy,_cm,1).getDay();
+  const daysInMonth=new Date(_cy,_cm+1,0).getDate();
+  document.getElementById('calMonthLabel').textContent=MONTHS[_cm]+' '+_cy;
+  const grid=document.getElementById('calGrid');
+  grid.innerHTML='';
+  for(let i=0;i<firstDow;i++){const e=document.createElement('div');e.className='cal-day cal-day-empty';grid.appendChild(e);}
+  const todayMidnight=new Date(today.getFullYear(),today.getMonth(),today.getDate());
+  for(let d=1;d<=daysInMonth;d++){
+    const btn=document.createElement('button');
+    btn.className='cal-day';btn.textContent=d;
+    const thisDate=new Date(_cy,_cm,d);
+    const isToday=thisDate.getTime()===todayMidnight.getTime();
+    const isPast=thisDate<todayMidnight;
+    if(isToday)btn.classList.add('cal-day-today');
+    if(isPast){btn.classList.add('cal-day-past');btn.disabled=true;}
+    else{btn.addEventListener('click',()=>bookCalDate(_cy,_cm+1,d));}
+    grid.appendChild(btn);
+  }
+}
+function bookCalDate(y,m,d){
+  const pad=n=>String(n).padStart(2,'0');
+  const start=`${y}${pad(m)}${pad(d)}`;
+  const end=`${y}${pad(m)}${pad(d+1)}`;
+  window.open(`https://calendar.google.com/calendar/r/eventedit?dates=${start}/${end}&add=shrathod515%40gmail.com&title=Call+with+Sunil+Rathod&details=Hi+Sunil%2C+I%27d+like+to+schedule+a+call.`,'_blank','noopener');
+}
+document.getElementById('calPrev').addEventListener('click',()=>{_cm--;if(_cm<0){_cm=11;_cy--;}renderCal();});
+document.getElementById('calNext').addEventListener('click',()=>{_cm++;if(_cm>11){_cm=0;_cy++;}renderCal();});
+renderCal();
 
 });
 
