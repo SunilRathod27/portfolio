@@ -338,6 +338,9 @@ section{position:relative;padding:6rem 0}
 .nav.scrolled{background:var(--nav-scroll);box-shadow:0 4px 40px rgba(0,0,0,0.2)}
 .nav-inner{max-width:1100px;margin:0 auto;padding:.9rem 2.5rem;display:flex;justify-content:space-between;align-items:center}
 .nav.scrolled .nav-inner{padding:.6rem 2.5rem}
+.nav-mark{display:flex;align-items:center;text-decoration:none;line-height:1}
+.nav-mark svg{animation:cubeFloat 3.2s ease-in-out infinite;filter:drop-shadow(0 2px 8px rgba(0,255,200,.2))}
+@keyframes cubeFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
 .nav-links{display:flex;gap:2rem;list-style:none}
 .nav-links a{font-family:var(--font-mono);font-size:.68rem;font-weight:500;color:var(--on-surface2);text-transform:uppercase;letter-spacing:.12em;position:relative;padding-bottom:3px;transition:color .3s}
 .nav-links a::after{content:'';position:absolute;bottom:0;left:0;width:100%;height:1px;background:linear-gradient(90deg,var(--primary),var(--tertiary));transform:scaleX(0);transform-origin:left center;transition:transform .3s var(--ease)}
@@ -555,7 +558,22 @@ section{position:relative;padding:6rem 0}
 
 <nav class="nav" id="nav">
   <div class="nav-inner">
-<ul class="nav-links" id="navLinks">
+    <a href="#hero" class="nav-mark" aria-label="Back to top">
+      <svg width="32" height="26" viewBox="0 0 32 26" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="ng-top" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#00ffc8"/><stop offset="100%" stop-color="#2de8b4"/></linearGradient>
+          <linearGradient id="ng-left" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#3b82f6"/><stop offset="100%" stop-color="#1d4ed8"/></linearGradient>
+          <linearGradient id="ng-right" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#a855f7"/><stop offset="100%" stop-color="#7c3aed"/></linearGradient>
+        </defs>
+        <!-- top face -->
+        <polygon points="16,2 26,7 16,12 6,7" fill="url(#ng-top)" opacity="0.95"/>
+        <!-- left face -->
+        <polygon points="6,7 16,12 16,22 6,17" fill="url(#ng-left)" opacity="0.95"/>
+        <!-- right face -->
+        <polygon points="16,12 26,7 26,17 16,22" fill="url(#ng-right)" opacity="0.95"/>
+      </svg>
+    </a>
+    <ul class="nav-links" id="navLinks">
       <li><a href="#about">About</a></li>
       <li><a href="#experience">Experience</a></li>
       <li><a href="#projects">Projects</a></li>
