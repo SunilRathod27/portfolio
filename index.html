@@ -351,7 +351,14 @@ section{position:relative;padding:6rem 0}
 .cal-modal-close{background:none;border:none;cursor:pointer;color:var(--on-surface2);padding:.25rem;display:flex;border-radius:6px;transition:opacity .2s}
 .cal-modal-close:hover{opacity:.7}
 .cal-modal-iframe{flex:1;width:100%;border:none;min-height:0}
-.cal-modal-fallback{display:none;flex-direction:column;align-items:center;justify-content:center;gap:.75rem;padding:3rem;text-align:center;color:var(--on-surface2);font-family:var(--font-body);font-size:.9rem}
+.cal-modal-fallback{display:none;flex-direction:column;align-items:center;justify-content:center;gap:1.25rem;padding:3rem;text-align:center;flex:1}
+.cal-modal-fallback h3{font-family:var(--font-display);font-size:1.3rem;font-weight:700;color:var(--on-surface);margin:0}
+.cal-modal-fallback p{font-family:var(--font-body);font-size:.9rem;color:var(--on-surface2);max-width:340px;line-height:1.6;margin:0}
+.cal-fallback-actions{display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;margin-top:.5rem}
+.cal-fallback-actions a{display:flex;align-items:center;gap:.5rem;padding:.6rem 1.4rem;border-radius:8px;font-family:var(--font-mono);font-size:.72rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;transition:opacity .2s,transform .2s}
+.cal-fallback-actions a:hover{opacity:.8;transform:translateY(-1px)}
+.cal-fallback-btn-primary{background:var(--primary);color:#fff}
+.cal-fallback-btn-ghost{border:1px solid var(--ghost-border);color:var(--on-surface2)}
 .nav-links{display:flex;gap:2rem;list-style:none}
 .nav-links a{font-family:var(--font-mono);font-size:.68rem;font-weight:500;color:var(--on-surface2);text-transform:uppercase;letter-spacing:.12em;position:relative;padding-bottom:3px;transition:color .3s}
 .nav-links a::after{content:'';position:absolute;bottom:0;left:0;width:100%;height:1px;background:linear-gradient(90deg,var(--primary),var(--tertiary));transform:scaleX(0);transform-origin:left center;transition:transform .3s var(--ease)}
@@ -913,21 +920,28 @@ section{position:relative;padding:6rem 0}
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
       </button>
     </div>
-    <!-- Replace the src URL below with your Google Calendar appointment page URL -->
-    <!-- Setup: calendar.google.com → + → Appointment schedule → Open booking page → copy URL -->
-    <!-- REPLACE data-src with your Google Calendar appointment schedule URL -->
-    <!-- Get it: calendar.google.com → + → Appointment schedule → Open booking page → copy URL → append ?gv=true -->
+    <!-- TO ACTIVATE LIVE SLOTS: replace data-src value with your calendar.app.google/XXXXX URL -->
     <iframe
       id="calFrame"
       class="cal-modal-iframe"
-      data-src="REPLACE_WITH_YOUR_GOOGLE_CALENDAR_BOOKING_URL?gv=true"
+      data-src="REPLACE_WITH_YOUR_BOOKING_URL"
       title="Book a call with Sunil Rathod"
       frameborder="0"
     ></iframe>
     <div class="cal-modal-fallback" id="calFallback">
-      <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="1.5"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-      <p>Pick a time that works for you</p>
-      <a href="mailto:shrathod515@gmail.com?subject=Call%20Request%20—%20Sunil%20Rathod&body=Hi%20Sunil%2C%20I%20would%20like%20to%20schedule%20a%20call." class="btn btn-primary" style="margin-top:1rem">Email to Schedule</a>
+      <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="8" y1="14" x2="8" y2="14" stroke-width="2"/><line x1="12" y1="14" x2="12" y2="14" stroke-width="2"/><line x1="16" y1="14" x2="16" y2="14" stroke-width="2"/></svg>
+      <h3>Let's Talk</h3>
+      <p>Pick a time that works for you. I'm available for project discussions, freelance opportunities, and quick intro calls.</p>
+      <div class="cal-fallback-actions">
+        <a href="https://calendar.google.com/calendar/r/eventedit?add=shrathod515%40gmail.com&title=Call+with+Sunil+Rathod&details=Hi+Sunil%2C+I%27d+like+to+connect." target="_blank" rel="noopener" class="cal-fallback-btn-primary">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          Schedule on Google Calendar
+        </a>
+        <a href="mailto:shrathod515@gmail.com?subject=Call%20Request%20%E2%80%94%20Sunil%20Rathod&body=Hi%20Sunil%2C%20I%27d%20like%20to%20schedule%20a%20call." class="cal-fallback-btn-ghost">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          Send an Email
+        </a>
+      </div>
     </div>
   </div>
 </div>
@@ -1087,7 +1101,15 @@ const calFallback=document.getElementById('calFallback');
 function openCalModal(){
   calModal.classList.add('open');
   document.body.style.overflow='hidden';
-  if(!calFrame.src&&calFrame.dataset.src){calFrame.src=calFrame.dataset.src;}
+  const url=(calFrame.dataset.src||'').trim();
+  if(url&&!url.includes('REPLACE_WITH')){
+    if(!calFrame.src||calFrame.src==='about:blank'){calFrame.src=url;}
+    calFrame.style.display='';
+    calFallback.style.display='none';
+  }else{
+    calFrame.style.display='none';
+    calFallback.style.display='flex';
+  }
 }
 function closeCalModal(){
   calModal.classList.remove('open');
