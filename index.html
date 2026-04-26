@@ -345,7 +345,7 @@ section{position:relative;padding:6rem 0}
 .cal-modal{position:fixed;inset:0;z-index:10000;display:flex;align-items:center;justify-content:center;padding:1.5rem;pointer-events:none;opacity:0;transition:opacity .3s var(--ease)}
 .cal-modal.open{opacity:1;pointer-events:auto}
 .cal-modal-backdrop{position:absolute;inset:0;background:rgba(10,10,15,.85);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
-.cal-modal-panel{position:relative;z-index:1;background:var(--surface);border:1px solid var(--ghost-border);border-radius:16px;width:100%;max-width:480px;display:flex;flex-direction:column;overflow:hidden;transform:translateY(24px);transition:transform .35s var(--ease)}
+.cal-modal-panel{position:relative;z-index:1;background:#131318;border:1px solid rgba(66,71,84,.5);border-radius:16px;width:100%;max-width:480px;display:flex;flex-direction:column;overflow:hidden;transform:translateY(24px);transition:transform .35s var(--ease);--surface:#131318;--surface-lo:#1b1b20;--surface-hi:#2a2930;--on-surface:#e2e2ea;--on-surface2:#9b9baf;--ghost-border:rgba(66,71,84,.5)}
 .cal-modal.open .cal-modal-panel{transform:translateY(0)}
 .cal-modal-header{display:flex;align-items:center;justify-content:space-between;padding:1rem 1.25rem;border-bottom:1px solid var(--ghost-border);flex-shrink:0}
 .cal-modal-title{display:flex;align-items:center;gap:.6rem;font-family:var(--font-display);font-weight:700;font-size:.95rem;color:var(--on-surface)}
@@ -1210,12 +1210,27 @@ function selectDate(y,m,d,btn){
 }
 function buildGCalLink(start,end){
   const fmt=dt=>dt.toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');
+  const details=[
+    '📅 Discovery Call — Sunil Rathod',
+    '',
+    'You\'ve scheduled a 1-hour call with Sunil Rathod, Full Stack Developer & AI Engineer.',
+    '',
+    'Topics we can cover:',
+    '• Project requirements & scope',
+    '• Tech stack recommendations',
+    '• Timelines & engagement model',
+    '',
+    'Sunil will reach out with a Google Meet / call link before the session.',
+    '',
+    '🌐 sunilrathod.dev',
+    '📧 shrathod515@gmail.com'
+  ].join('\n');
   const p=new URLSearchParams({
     action:'TEMPLATE',
-    text:'Call with Sunil Rathod',
+    text:'Discovery Call — Sunil Rathod',
     dates:`${fmt(start)}/${fmt(end)}`,
-    details:'Booked via sunilrathod.dev',
-    location:'Google Meet / Phone',
+    details,
+    location:'Google Meet (link to follow)',
     add:'shrathod515@gmail.com'
   });
   return`https://calendar.google.com/calendar/render?${p}`;
