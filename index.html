@@ -1210,12 +1210,27 @@ function selectDate(y,m,d,btn){
 }
 function buildGCalLink(start,end){
   const fmt=dt=>dt.toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');
+  const details=[
+    '📅 Discovery Call — Sunil Rathod',
+    '',
+    'You\'ve scheduled a 1-hour call with Sunil Rathod, Full Stack Developer & AI Engineer.',
+    '',
+    'Topics we can cover:',
+    '• Project requirements & scope',
+    '• Tech stack recommendations',
+    '• Timelines & engagement model',
+    '',
+    'Sunil will reach out with a Google Meet / call link before the session.',
+    '',
+    '🌐 sunilrathod.dev',
+    '📧 shrathod515@gmail.com'
+  ].join('\n');
   const p=new URLSearchParams({
     action:'TEMPLATE',
-    text:'Call with Sunil Rathod',
+    text:'Discovery Call — Sunil Rathod',
     dates:`${fmt(start)}/${fmt(end)}`,
-    details:'Booked via sunilrathod.dev',
-    location:'Google Meet / Phone',
+    details,
+    location:'Google Meet (link to follow)',
     add:'shrathod515@gmail.com'
   });
   return`https://calendar.google.com/calendar/render?${p}`;
