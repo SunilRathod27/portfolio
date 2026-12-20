@@ -1,12 +1,14 @@
-# Sunil Rathod — Full Stack Developer
+# Sunil Rathod — AI-Driven Full Stack Developer
 
-> Sunil Rathod is a Full Stack Developer based in Ahmedabad, India, with over four years of experience building real-time industrial and enterprise web applications. His core technology stack includes Vue.js, Nuxt 3, and Node.js, with deep expertise in IoT systems, QAD ERP integrations, cold chain monitoring, and scalable cloud platforms on AWS. Sunil has completed the Gen AI Accelerator Program and actively applies LLMs, AI agents, and prompt engineering to accelerate software delivery by up to 40%. He has built production systems for companies including Collage (Digital Asset Management), Rivulet IQ, Aliter Business Solutions, and delivered IoT dashboards for PharmEasy and industrial manufacturers. Sunil holds a Bachelor of Computer Applications from Gujarat University and certifications from Google, IBM, and HackerRank.
+> Sunil Rathod is an AI-driven Full Stack Developer based in Ahmedabad, India, with over five years of experience building real-time industrial and enterprise web applications. His core technology stack includes Vue.js, Nuxt 3, and Node.js, with deep expertise in IoT systems, QAD ERP integrations, cold chain monitoring, and scalable cloud platforms on AWS. Sunil has completed the Gen AI Accelerator Program and actively applies LLMs, AI agents, and prompt engineering to accelerate software delivery by up to 40%. He has built production systems for companies including Collage (Digital Asset Management), Rivulet IQ, Rivulet Digital, Aliter Business Solutions, and delivered IoT dashboards for PharmEasy and industrial manufacturers. He is an open source contributor with merged pull requests in Apollo Client and arktype. Sunil holds a Bachelor of Computer Applications from Gujarat University and certifications from QAD, Google, IBM, Cognitive Class, and HackerRank.
 
 ## Links
 
 - Website: https://sunilrathod.pages.dev/
 - LinkedIn: https://www.linkedin.com/in/sunilrathod27
-- GitHub: https://github.com/sunilrathod27
+- GitHub: https://github.com/SunilRathod27
+- Instagram: https://instagram.com/sunil_rathod527
+- Reddit: https://www.reddit.com/user/Powerful_Cut9297/
 - Email: shrathod515@gmail.com
 
 ## Skills
@@ -20,10 +22,18 @@
 
 ## Experience
 
-- Product Developer at Collage (Apr 2024–Present): Enterprise DAM platform with AWS S3, Typesense search, brand portals
-- Vue.js Developer at Rivulet IQ (Dec 2024–Present): Scalable front-end architectures with Vue.js 3 and AWS
-- Senior Developer at Aliter Business Solutions (Jun 2022–May 2024): QAD ERP integrations, IoT dashboards for manufacturing and pharma cold chain
-- Python Developer at Techmicra IT Solutions (Aug 2020–Apr 2021): Automation scripts and data processing
+- Product Developer at Collage (Apr 2024–Present, remote, US): Built a full-stack DAM platform from scratch, AWS S3 upload pipeline, Typesense search across millions of assets, Brand Portal and analytics; cut feature delivery time ~40% with an AI-native workflow
+- Vue.js Developer at Rivulet IQ (Dec 2024–Present): Component-driven front ends with Vue.js and Nuxt 3, REST APIs and AWS (S3, EC2), real-time IoT and ERP dashboards
+- Vue.js Developer at Rivulet Digital (Apr 2024–Feb 2025): Vue.js and Vuetify UI modules for enterprise dashboards, WebSockets, performance tuning
+- Senior Developer at Aliter Business Solutions (Jun 2022–May 2024): QAD ERP integration (XML to REST, Nuxt 3), IoT dashboards for manufacturing and pharma cold chain, mentoring, Docker and GitLab CI/CD
+- Web Developer, Graduate Trainee and Intern at Aliter Business Solutions (Sep 2021–May 2022): Evolve Automation v2, MT Auto Craft IoT v2, Delicia Cold Storage dashboard
+- Python Developer Intern at Techmicra IT Solutions (Aug 2020–Apr 2021): Automation scripts and data processing
+
+## Open Source
+
+- Apollo Client (apollographql/apollo-client), PR #13484, merged 2026-10-27: TypeScript fix so `dataState` excludes "partial" when `fetchPolicy` is "no-cache" (fixes #13223). https://github.com/apollographql/apollo-client/pull/13484
+- arktype (arktypeio/arktype), PR #1682, merged 2026-10-06: `props` on a base object type threw a TypeError and now returns an empty array (fixes #1177). https://github.com/arktypeio/arktype/pull/1682
+- GitHub profile: https://github.com/SunilRathod27
 
 ## Projects
 
@@ -37,5 +47,7 @@
 - Gen AI Accelerator Program (Outskill, 2025)
 - The Fundamentals of Digital Marketing (Google)
 - Machine Learning with Python Level 1 (IBM)
-- Python 101 for Data Science (IBM)
-- Python Basic (HackerRank)
+- Python 101 for Data Science (Cognitive Class, 2020)
+- Python Basic (HackerRank, 2021)
+- Enterprise Platform Developer Training (QAD, 2023)
+- Adaptive UX Personalization & Collaboration (QAD)

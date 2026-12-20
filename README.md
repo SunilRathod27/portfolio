@@ -1,6 +1,6 @@
 # Sunil Rathod — Portfolio
 
-Personal portfolio website for **Sunil Rathod**, a Full Stack Developer with 4+ years of experience building real-time industrial and enterprise web applications.
+Personal portfolio website for **Sunil Rathod**, a Full Stack Developer and open source contributor with 5+ years of experience building real-time industrial and enterprise web applications.
 
 ## Tech Stack
 
@@ -15,7 +15,7 @@ Personal portfolio website for **Sunil Rathod**, a Full Stack Developer with 4+ 
 
 - Dark/Light theme toggle
 - Animated hero section with Three.js and GSAP
-- Sections: About, Experience, Skills, Projects, Certifications, Contact
+- Sections: About, Experience, Projects, Open Source, Skills, Certifications, Contact
 - Fully responsive design
 - Contact form integration
 
