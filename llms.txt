@@ -1,6 +1,6 @@
 # Sunil Rathod — AI-Driven Full Stack Developer
 
-> Sunil Rathod is an AI-driven Full Stack Developer based in Ahmedabad, India, with over five years of experience building real-time industrial and enterprise web applications. His core technology stack includes Vue.js, Nuxt 3, and Node.js, with deep expertise in IoT systems, QAD ERP integrations, cold chain monitoring, and scalable cloud platforms on AWS. Sunil has completed the Gen AI Accelerator Program and actively applies LLMs, AI agents, and prompt engineering to accelerate software delivery by up to 40%. He has built production systems for companies including Collage (Digital Asset Management), Rivulet IQ, Rivulet Digital, Aliter Business Solutions, and delivered IoT dashboards for PharmEasy and industrial manufacturers. He is an open source contributor with merged pull requests in Apollo Client and arktype. Sunil holds a Bachelor of Computer Applications from Gujarat University and certifications from QAD, Google, IBM, Cognitive Class, and HackerRank.
+> Sunil Rathod is an AI-driven Full Stack Developer based in Ahmedabad, India, with over five years of experience building real-time industrial and enterprise web applications. His core technology stack includes Vue.js, Nuxt 3, and Node.js, with deep expertise in IoT systems, QAD ERP integrations, cold chain monitoring, and scalable cloud platforms on AWS. Sunil has completed the Gen AI Accelerator Program and actively applies LLMs, AI agents, and prompt engineering to accelerate software delivery by up to 40%. He has built production systems for companies including Collage (Digital Asset Management), Rivulet IQ, Rivulet Digital, Aliter Business Solutions, and delivered IoT dashboards for PharmEasy and industrial manufacturers. He is an open source contributor with merged pull requests in React Three Fiber, Apollo Client and arktype. Sunil holds a Bachelor of Computer Applications from Gujarat University and certifications from QAD, Google, IBM, Cognitive Class, and HackerRank.
 
 ## Links
 
@@ -31,6 +31,7 @@
 
 ## Open Source
 
+- React Three Fiber (pmndrs/react-three-fiber), PR #4049, merged 2026-12-03: excluded `pMREMGenerator` from the ambient JSX maps so the default and `/legacy` entries type-check together (fixes #4032). https://github.com/pmndrs/react-three-fiber/pull/4049
 - Apollo Client (apollographql/apollo-client), PR #13484, merged 2026-10-27: TypeScript fix so `dataState` excludes "partial" when `fetchPolicy` is "no-cache" (fixes #13223). https://github.com/apollographql/apollo-client/pull/13484
 - arktype (arktypeio/arktype), PR #1682, merged 2026-10-06: `props` on a base object type threw a TypeError and now returns an empty array (fixes #1177). https://github.com/arktypeio/arktype/pull/1682
 - GitHub profile: https://github.com/SunilRathod27
